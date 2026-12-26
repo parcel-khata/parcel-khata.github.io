@@ -34,16 +34,24 @@ button,a.b{padding:5px 9px}.menu{margin-top:7px;padding:9px 12px}button.main{mar
 .name{font-size:1.05rem;font-weight:700}.sm{color:var(--mute);font-size:.9rem}.money{border-top:1px dashed var(--line);margin-top:5px;padding-top:4px}
 #rm{color:var(--mute);font-size:.85rem;font-weight:400}button[aria-pressed=true]{background:var(--brand);color:var(--on)}
 a.menu{display:block;text-align:left}
+body{font-size:13px}button,a.b,input,select,textarea{font-size:13px}
+h2{font-size:clamp(.8rem,3.8vw,1rem);white-space:nowrap}label{font-size:.95em}
+.brand{text-align:center;padding:12px 8px;background:var(--brand);color:var(--on);border-radius:10px}
+.brand h1{font-size:1.5rem;line-height:1.35;overflow-wrap:anywhere}.brand p{color:var(--on);margin:4px 0 0;font-size:.85rem}
+iframe{width:100%;height:65vh;border:1px solid var(--line);border-radius:6px;background:#fff}button:disabled{opacity:.45}
 </style>
 </head>
 <body>
 <main>
+<section id="gate" hidden><header class="brand"><h1>পার্সেল খাতায় স্বাগতম</h1><p>প্রথমবার রেজিস্ট্রেশন করুন</p></header>
+<p class="sm">ফর্ম পূরণ করে ফর্মের Submit (সাবমিট) চাপুন, তাহলে নিচের বাটন চালু হবে। ইন্টারনেট লাগবে।</p>
+<iframe id="rf" title="রেজিস্ট্রেশন ফর্ম"></iframe><button type="button" class="main" id="enter" disabled>ফর্ম পূরণ করেছি, অ্যাপে ঢুকুন</button></section>
 <button type="button" id="back" hidden>⬅️ প্রথম পাতা</button>
-<section class="page" id="p-home"><h1 id="ttl">পার্সেল খাতা</h1>
-<p>অর্ডার লিখুন, কনফার্ম করুন, রিটার্নের ক্ষতি দেখুন।</p>
+<section class="page" id="p-home"><header class="brand"><h1 id="ttl">পার্সেল খাতা</h1>
+<p>অর্ডার লিখুন, কনফার্ম করুন, রিটার্নের ক্ষতি দেখুন।</p></header>
 <p class="warn" id="rm"></p>
 <div class="box"><h2>মোট হিসাব</h2><div class="stats" id="stats"></div></div>
-<button type="button" class="main menu" data-go="add">➕ নতুন অর্ডার</button><button type="button" class="main menu" data-go="orders">📦 অর্ডার তালিকা <span id="cnt"></span></button><button type="button" class="main menu" data-go="import">📥 ফর্ম থেকে অর্ডার আনুন</button><button type="button" class="main menu" data-go="items">🏷️ আমার মালের তালিকা</button><button type="button" class="main menu" data-go="backup">💾 ব্যাকআপ ও মুছে ফেলা অর্ডার</button><button type="button" class="main menu" data-go="settings">⚙️ দোকানের নাম ও কুরিয়ার খরচ</button><button type="button" class="main menu" data-go="help">❓ কীভাবে ব্যবহার করবেন</button><a class="b menu" target="_blank" rel="noopener" href="https://forms.gle/KfWYBbRkc9isWfgt8">📝 রেজিস্ট্রেশন ও মতামত</a></section>
+<button type="button" class="main menu" data-go="add">➕ নতুন অর্ডার</button><button type="button" class="main menu" data-go="orders">📦 অর্ডার তালিকা <span id="cnt"></span></button><button type="button" class="main menu" data-go="items">🏷️ আমার মালের তালিকা</button><button type="button" class="main menu" data-go="backup">💾 ব্যাকআপ ও মুছে ফেলা অর্ডার</button><button type="button" class="main menu" data-go="settings">⚙️ দোকান ও কুরিয়ার খরচ</button><button type="button" class="main menu" data-go="help">❓ কীভাবে ব্যবহার করবেন</button><button type="button" class="main menu" data-go="feedback">💬 আপনার মতামত</button></section>
 <section class="page" id="p-add" hidden><h2>➕ নতুন অর্ডার</h2><form class="box slip" id="f" autocomplete="off">
 <button type="button" id="got" hidden>✓ মেসেজ বোঝা হয়েছে (আবার পেস্ট)</button><label for="msg" id="msgl">কাস্টমারের মেসেজ</label><textarea id="msg" rows="2" placeholder="নাম, ঠিকানা, ফোন পেস্ট করুন"></textarea>
 <label for="nm">নাম:</label><input id="nm">
@@ -70,16 +78,21 @@ a.menu{display:block;text-align:left}
 <button type="button" class="main" id="rs">ব্যাকআপ থেকে ফেরত আনুন</button>
 <p id="bm" role="status"></p></div>
 <div id="gone"></div></section>
-<section class="page" id="p-settings" hidden><h2>⚙️ দোকানের নাম ও কুরিয়ার খরচ</h2><div class="box"><label for="shop">আপনার দোকান / কোম্পানির নাম</label><input id="shop" maxlength="40" placeholder="যেমন: রহিম ফ্যাশন হাউস"><div class="row"><button type="button" id="shopb">নাম সেভ করুন</button></div><p id="shopm" role="status"></p><div id="shopc"></div></div>
-<div class="box"><div class="two"><label>ঢাকার ভিতরে চার্জ<input id="cin" inputmode="numeric"></label><label>ঢাকার বাইরে চার্জ<input id="cout" inputmode="numeric"></label></div><label for="fee">চার্জ বাছা না হলে রিটার্নে কুরিয়ার খরচ</label><input id="fee" inputmode="numeric"></div>
+<section class="page" id="p-settings" hidden><h2>⚙️ দোকান ও কুরিয়ার খরচ</h2><div class="box"><label for="shop">দোকানের নাম</label><input id="shop" maxlength="40" placeholder="যেমন: রহিম ফ্যাশন হাউস"><div class="row"><button type="button" id="shopb">নাম সেভ করুন</button></div><p id="shopm" role="status"></p><div id="shopc"></div></div>
+<div class="box"><div class="two"><label>ঢাকার ভিতরে চার্জ<input id="cin" inputmode="numeric"></label><label>ঢাকার বাইরে চার্জ<input id="cout" inputmode="numeric"></label></div><label for="fee">চার্জ ছাড়া রিটার্ন খরচ</label><input id="fee" inputmode="numeric"></div>
 </section>
-<section class="page" id="p-import" hidden><h2>📥 ফর্ম থেকে অর্ডার আনুন</h2><div class="box"><p>আপনার অর্ডার ফর্মে চারটি প্রশ্নের নাম রাখুন: <b>নাম, ফোন, ঠিকানা, মাল</b>। ফর্মের শিট থেকে উপরের শিরোনাম সারিসহ অর্ডারগুলো কপি করে এখানে পেস্ট করুন।</p><textarea id="im2" rows="5"></textarea><button type="button" class="main" id="imb">অর্ডার আনুন</button><p id="imm" role="status"></p></div></section>
+<section class="page" id="p-feedback" hidden><h2>💬 আপনার মতামত</h2><div class="box">
+<label for="fp">ফোন নম্বর:</label><input id="fp" inputmode="tel"><label for="ft">মতামত:</label><textarea id="ft" rows="4" placeholder="কী ভালো লাগল, কী দরকার লিখুন"></textarea>
+<label for="fk">আমরা কি যোগাযোগ করতে পারি?</label><select id="fk"><option>হ্যাঁ</option><option>না</option></select>
+<button type="button" class="main" id="fs2">পাঠান</button><p id="fm" role="status"></p><p class="sm">মতামতের সাথে আপনার দোকানের নাম ও ফোন নম্বর অ্যাপের মালিকের কাছে যাবে।</p></div></section>
 <section class="page" id="p-help" hidden><h2>❓ কীভাবে ব্যবহার করবেন</h2><div class="box">
 <p>১. মেসেজ পেস্ট করুন,<br>২. অর্ডার যোগ করুন,<br>৩. ডেলিভারি হলে অবস্থা “ডেলিভার্ড” করে দিন।</p>
 <p><b>পরীক্ষামূলক:</b> তথ্য শুধু এই ফোনে থাকে, তাই ব্যাকআপ রাখুন।</p></div>
 </section>
 </main>
 <script>
+const REG='https://docs.google.com/forms/d/e/1FAIpQLSePqJqL1JqZhZ7WOPX_LjGLKAq49pxpU1AVFskQMmeJZGC9yg/viewform?embedded=true';
+const FB={url:'https://docs.google.com/forms/d/e/1FAIpQLSdvFIdcdkn9fh3pkDXxq5SJAgPbOcYQbx7f1R6OHuattZ4GWw/formResponse',shop:'entry.2127915995',phone:'entry.1997754766',text:'entry.636031765',ok:'entry.816078334'};
 const $=id=>document.getElementById(id),S=['নতুন','কনফার্ম','পাঠানো হয়েছে','ডেলিভার্ড','রিটার্ন','বাতিল'];
 let data={orders:[],fee:150},canSave=true,edit=null,ask='',ei=null;
 try{const v=JSON.parse(localStorage.getItem('khata'));if(v)data=v}catch(e){canSave=false}
@@ -98,7 +111,7 @@ function check(){const p=findPhone($('phone').value),n=data.orders.filter(o=>o.p
 function hit(o){const s=en($('q').value.trim()).toLowerCase(),f=$('fs').value,w=who(o);return(!s||en([o.phone,w.name,w.addr,o.msg,o.item||''].join(' ')).toLowerCase().includes(s))&&(f===''||o.s===+f)}
 const label=(k,o)=>k===4?(back(o)?`রিটার্ন (ফেরত ${tk(back(o))})`:`রিটার্ন (${tk(Math.max(0,cost(o)-(o.adv||0)))} ক্ষতি)`):k===5?'বাতিল (কোনো ক্ষতি নেই)':S[k];
 const sure=(key,q)=>ask===key?`<p class="warn">${q}</p><div class="row"><button type="button" data-yes="${key}">হ্যাঁ</button><button type="button" data-no="1">না</button></div>`:'';
-function shop(){const left=3-data.shopN;$('ttl').textContent=(data.shop?data.shop+' - ':'')+'পার্সেল খাতা';$('shop').value=data.shop;$('shop').disabled=$('shopb').disabled=left<1;$('shopm').textContent=left<1?'কোম্পানির নাম আর পরিবর্তন করা যাবে না।':'নাম দেওয়া বা বদলানো যাবে আর '+bn(left)+' বার।'}
+function shop(){const left=3-data.shopN;$('ttl').textContent=data.shop||'পার্সেল খাতা';$('shop').value=data.shop;$('shop').disabled=$('shopb').disabled=left<1;$('shopm').textContent=left<1?'কোম্পানির নাম আর পরিবর্তন করা যাবে না।':'নাম দেওয়া বা বদলানো যাবে আর '+bn(left)+' বার।'}
 function items(){
 const cur=$('item').value;
 $('item').innerHTML='<option value="">'+(data.items.length?'তালিকা থেকে বেছে নিন':'আগে মালের তালিকায় মাল যোগ করুন')+'</option>'+data.items.map(x=>`<option value="${esc(x.n)}">${esc(x.n)} - ${tk(x.r)}</option>`).join('');
@@ -154,20 +167,19 @@ const str=x=>x===undefined||typeof x==='string';
 $('rs').onclick=()=>{const b=$('rs');try{const v=JSON.parse($('bt').value),items=v.items||[];
 if(!v.orders.every(o=>/^01\d{9}$/.test(o.phone)&&typeof o.amt==='number'&&typeof o.msg==='string'&&S[o.s]&&(o.adv===undefined||typeof o.adv==='number')&&str(o.name)&&str(o.addr)&&str(o.item))||typeof v.fee!=='number'||!items.every(x=>typeof x.n==='string'&&typeof x.r==='number')||!str(v.shop))throw 0;
 if(!b.dataset.ok){b.dataset.ok=1;b.textContent='এখনকার তথ্য বদলে যাবে। আবার চাপুন';return}
-const used=data.shopN,name=data.shop;data={...v,items,shop:used>2?name:v.shop||name,shopN:Math.max(used,+v.shopN||0)};reset();save();$('fee').value=data.fee;all();$('bm').textContent='ফেরত আনা হয়েছে।'}catch(e){$('bm').textContent='ব্যাকআপ লেখাটি ঠিক নেই। পুরোটা পেস্ট করুন।'}delete b.dataset.ok;b.textContent='ব্যাকআপ থেকে ফেরত আনুন'};
+const used=data.shopN,name=data.shop;data={...v,reg:1,items,shop:used>2?name:v.shop||name,shopN:Math.max(used,+v.shopN||0)};reset();save();$('fee').value=data.fee;all();$('bm').textContent='ফেরত আনা হয়েছে।'}catch(e){$('bm').textContent='ব্যাকআপ লেখাটি ঠিক নেই। পুরোটা পেস্ট করুন।'}delete b.dataset.ok;b.textContent='ব্যাকআপ থেকে ফেরত আনুন'};
 $('fee').value=data.fee;
 for(const k of ['cin','cout']){$(k).value=data[k];$(k).oninput=()=>{data[k]=num(k)||0;save()}}
-$('imb').onclick=()=>{const rows=$('im2').value.trim().split(/\r?\n/).map(r=>r.split('\t').map(x=>x.trim())),h=rows.shift()||[],ix=['নাম','ফোন','ঠিকানা','মাল'].map(n=>h.indexOf(n));
-if(ix[0]<0||ix[1]<0){$('imm').textContent='শিরোনাম সারিতে “নাম” আর “ফোন” পাওয়া যায়নি।';return}
-let n=0,skip=0;for(const r of rows){const g=i=>ix[i]<0?'':r[ix[i]]||'';let p=en(g(1)).replace(/\D/g,'').replace(/^88/,'');if(p.length===10)p='0'+p;const src=r.join('|');
-if(!/^01\d{9}$/.test(p)||data.orders.some(o=>o.src===src)){skip++;continue}
-const x=data.items.find(x=>x.n===g(3));data.orders.unshift({phone:p,amt:x?x.r:0,adv:0,msg:'',name:g(0),addr:g(2),item:g(3),s:0,at:Date.now(),src});n++}
-save();draw();$('imm').textContent=bn(n)+'টি অর্ডার এসেছে, '+bn(skip)+'টি বাদ (ভুল নম্বর বা আগেই আনা)।'};
+$('fs2').onclick=()=>{const t=$('ft').value.trim(),m=$('fm');if(!t){m.textContent='আগে মতামত লিখুন।';return}
+if(!FB.url){m.textContent='মতামত পাঠানো এখনো চালু হয়নি।';return}
+$('fs2').disabled=true;m.textContent='পাঠানো হচ্ছে...';
+fetch(FB.url,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FB.shop]:data.shop||'নাম দেননি',[FB.phone]:$('fp').value,[FB.text]:t,[FB.ok]:$('fk').value})}).then(()=>{$('ft').value='';m.textContent='ধন্যবাদ, আপনার মতামত পাঠানো হয়েছে।'},()=>m.textContent='পাঠানো যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।').finally(()=>$('fs2').disabled=false)};
 $('fee').oninput=()=>{data.fee=num('fee')||0;save();draw()};
-function route(){let h=location.hash.slice(1);if(!$('p-'+h))h='home';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+h);$('back').hidden=h==='home';if(h!=='add'){if(edit)reset()}else if(!edit){reset();$('done').textContent=''}ask='';items();draw();window.scrollTo(0,0)}
+function route(){if(!data.reg){$('gate').hidden=false;$('back').hidden=true;document.querySelectorAll('.page').forEach(x=>x.hidden=true);if(!$('rf').src)$('rf').src=REG;return}$('gate').hidden=true;let h=location.hash.slice(1);if(!$('p-'+h))h='home';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+h);$('back').hidden=h==='home';if(h!=='add'){if(edit)reset()}else if(!edit){reset();$('done').textContent=''}ask='';items();draw();window.scrollTo(0,0)}
 $('back').onclick=()=>{location.hash='home'};
 window.addEventListener('hashchange',route);
-if(!data.seen){data.seen=1;save();location.hash='help'}
+let loads=0;$('rf').onload=()=>{if(++loads>1)$('enter').disabled=false};
+$('enter').onclick=()=>{data.reg=1;save();location.hash='';route()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 all();route();
 </script>
