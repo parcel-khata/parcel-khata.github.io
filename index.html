@@ -27,24 +27,31 @@ button.main{background:var(--brand);color:var(--on);width:100%;margin-top:8px}
 label{display:block;margin-top:10px;font-weight:600}
 h2{font-size:1.05rem;margin:0}
 .menu{margin-top:12px;padding:14px;text-align:left}
+body{font-size:14px;line-height:1.4}main{padding:10px}h1{font-size:1.4rem}h2{font-size:1rem;margin:6px 0}
+.box{padding:9px;margin-top:8px}input,textarea,select{padding:6px;margin-top:3px}label{margin-top:5px}
+button,a.b{padding:5px 9px}.menu{margin-top:7px;padding:9px 12px}button.main{margin-top:7px}
+.stats b{font-size:1.15rem}.stats div{white-space:nowrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.name{font-size:1.05rem;font-weight:700}.sm{color:var(--mute);font-size:.9rem}.money{border-top:1px dashed var(--line);margin-top:5px;padding-top:4px}
+#rm{color:var(--mute);font-size:.85rem;font-weight:400}button[aria-pressed=true]{background:var(--brand);color:var(--on)}
+a.menu{display:block;text-align:left}
 </style>
 </head>
 <body>
 <main>
-<h1 id="ttl">পার্সেল খাতা</h1>
-<p>অর্ডার লিখুন, কনফার্ম করুন, রিটার্নের ক্ষতি দেখুন।</p>
 <button type="button" id="back" hidden>⬅️ প্রথম পাতা</button>
-<section class="page" id="p-home"><p class="warn" id="rm"></p>
+<section class="page" id="p-home"><h1 id="ttl">পার্সেল খাতা</h1>
+<p>অর্ডার লিখুন, কনফার্ম করুন, রিটার্নের ক্ষতি দেখুন।</p>
+<p class="warn" id="rm"></p>
 <div class="box"><h2>মোট হিসাব</h2><div class="stats" id="stats"></div></div>
-<button type="button" class="main menu" data-go="add">➕ নতুন অর্ডার</button><button type="button" class="main menu" data-go="orders">📦 অর্ডার তালিকা</button><button type="button" class="main menu" data-go="items">🏷️ আমার মালের তালিকা</button><button type="button" class="main menu" data-go="backup">💾 ব্যাকআপ ও মুছে ফেলা অর্ডার</button><button type="button" class="main menu" data-go="settings">⚙️ দোকানের নাম ও কুরিয়ার খরচ</button><button type="button" class="main menu" data-go="help">❓ কীভাবে ব্যবহার করবেন</button></section>
-<section class="page" id="p-add" hidden><h2>➕ নতুন অর্ডার</h2><form class="box slip" id="f">
-<label for="msg">কাস্টমারের মেসেজ</label><textarea id="msg" rows="3" placeholder="নাম, ঠিকানা, ফোন পেস্ট করুন"></textarea>
+<button type="button" class="main menu" data-go="add">➕ নতুন অর্ডার</button><button type="button" class="main menu" data-go="orders">📦 অর্ডার তালিকা <span id="cnt"></span></button><button type="button" class="main menu" data-go="import">📥 ফর্ম থেকে অর্ডার আনুন</button><button type="button" class="main menu" data-go="items">🏷️ আমার মালের তালিকা</button><button type="button" class="main menu" data-go="backup">💾 ব্যাকআপ ও মুছে ফেলা অর্ডার</button><button type="button" class="main menu" data-go="settings">⚙️ দোকানের নাম ও কুরিয়ার খরচ</button><button type="button" class="main menu" data-go="help">❓ কীভাবে ব্যবহার করবেন</button><a class="b menu" target="_blank" rel="noopener" href="https://forms.gle/KfWYBbRkc9isWfgt8">📝 রেজিস্ট্রেশন ও মতামত</a></section>
+<section class="page" id="p-add" hidden><h2>➕ নতুন অর্ডার</h2><form class="box slip" id="f" autocomplete="off">
+<button type="button" id="got" hidden>✓ মেসেজ বোঝা হয়েছে (আবার পেস্ট)</button><label for="msg" id="msgl">কাস্টমারের মেসেজ</label><textarea id="msg" rows="2" placeholder="নাম, ঠিকানা, ফোন পেস্ট করুন"></textarea>
 <label for="nm">নাম:</label><input id="nm">
 <label for="ad">ঠিকানা:</label><textarea id="ad" rows="2"></textarea>
 <label for="phone">ফোন নম্বর:</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX">
 <label for="item">মালের নাম:</label><select id="item"></select>
-<label for="amt">মোট টাকা:</label><input id="amt" inputmode="numeric">
-<label for="adv">অগ্রিম টাকা:</label><input id="adv" inputmode="numeric" placeholder="না নিলে খালি রাখুন">
+<div class="row"><button type="button" id="din" aria-pressed="false">ঢাকার ভিতরে</button><button type="button" id="dout" aria-pressed="false">ঢাকার বাইরে</button></div>
+<div class="two"><label>মোট টাকা:<input id="amt" inputmode="numeric"></label><label>অগ্রিম টাকা:<input id="adv" inputmode="numeric" placeholder="না নিলে খালি"></label></div><div id="due" class="sm"></div>
 <p class="warn" id="alert" role="alert"></p>
 <button class="main" id="sb">অর্ডার যোগ করুন</button>
 </form>
@@ -63,11 +70,12 @@ h2{font-size:1.05rem;margin:0}
 <button type="button" class="main" id="rs">ব্যাকআপ থেকে ফেরত আনুন</button>
 <p id="bm" role="status"></p></div>
 <div id="gone"></div></section>
-<section class="page" id="p-settings" hidden><h2>⚙️ দোকানের নাম ও কুরিয়ার খরচ</h2><div class="box"><label for="shop">আপনার দোকান / কোম্পানির নাম</label><input id="shop" maxlength="40" placeholder="যেমন: রহিম ফ্যাশন হাউস"><div class="row"><button type="button" id="shopb">নাম সেভ করুন</button></div><p id="shopm" role="status"></p></div>
-<div class="box"><label for="fee">প্রতি রিটার্নে কুরিয়ার ক্ষতি (টাকা)</label><input id="fee" inputmode="numeric"></div>
+<section class="page" id="p-settings" hidden><h2>⚙️ দোকানের নাম ও কুরিয়ার খরচ</h2><div class="box"><label for="shop">আপনার দোকান / কোম্পানির নাম</label><input id="shop" maxlength="40" placeholder="যেমন: রহিম ফ্যাশন হাউস"><div class="row"><button type="button" id="shopb">নাম সেভ করুন</button></div><p id="shopm" role="status"></p><div id="shopc"></div></div>
+<div class="box"><div class="two"><label>ঢাকার ভিতরে চার্জ<input id="cin" inputmode="numeric"></label><label>ঢাকার বাইরে চার্জ<input id="cout" inputmode="numeric"></label></div><label for="fee">চার্জ বাছা না হলে রিটার্নে কুরিয়ার খরচ</label><input id="fee" inputmode="numeric"></div>
 </section>
+<section class="page" id="p-import" hidden><h2>📥 ফর্ম থেকে অর্ডার আনুন</h2><div class="box"><p>আপনার অর্ডার ফর্মে চারটি প্রশ্নের নাম রাখুন: <b>নাম, ফোন, ঠিকানা, মাল</b>। ফর্মের শিট থেকে উপরের শিরোনাম সারিসহ অর্ডারগুলো কপি করে এখানে পেস্ট করুন।</p><textarea id="im2" rows="5"></textarea><button type="button" class="main" id="imb">অর্ডার আনুন</button><p id="imm" role="status"></p></div></section>
 <section class="page" id="p-help" hidden><h2>❓ কীভাবে ব্যবহার করবেন</h2><div class="box">
-<p>১. মেসেজ পেস্ট করো,<br>২. অর্ডার যোগ করো,<br>৩. ডেলিভারি হলে অবস্থা “ডেলিভার্ড” করে দাও!</p>
+<p>১. মেসেজ পেস্ট করুন,<br>২. অর্ডার যোগ করুন,<br>৩. ডেলিভারি হলে অবস্থা “ডেলিভার্ড” করে দিন।</p>
 <p><b>পরীক্ষামূলক:</b> তথ্য শুধু এই ফোনে থাকে, তাই ব্যাকআপ রাখুন।</p></div>
 </section>
 </main>
@@ -75,57 +83,67 @@ h2{font-size:1.05rem;margin:0}
 const $=id=>document.getElementById(id),S=['নতুন','কনফার্ম','পাঠানো হয়েছে','ডেলিভার্ড','রিটার্ন','বাতিল'];
 let data={orders:[],fee:150},canSave=true,edit=null,ask='',ei=null;
 try{const v=JSON.parse(localStorage.getItem('khata'));if(v)data=v}catch(e){canSave=false}
-data.items=data.items||[];data.shop=data.shop||'';data.shopN=data.shopN||0;
+data.items=data.items||[];data.cin=data.cin??80;data.cout=data.cout??150;let dc=0,plen=0;
+const cost=o=>o.dc||data.fee,back=o=>Math.max(0,(o.adv||0)-cost(o));data.shop=data.shop||'';data.shopN=data.shopN||0;
 const en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const bn=n=>Number(n).toLocaleString('bn-BD');
 const tk=n=>bn(n)+' টাকা';
 const num=id=>+en($(id).value.trim());
 const findPhone=s=>(en(s).replace(/[\s-]/g,'').match(/01[3-9]\d{8}/)||[''])[0];
-function parse(t){const p=t.replace(/(\+?(88|৮৮))?[0০][1১][0-9০-৯ -]{9,12}/g,' ').replace(/(ফোন|মোবাইল|নাম|ঠিকানা)\s*(নম্বর)?\s*[:ঃ-]/g,',').replace(/(ফোন|মোবাইল)( নম্বর)?\s*$/gm,'').split(/[,\n।]+/).map(x=>x.trim()).filter(Boolean);return{name:p[0]||'',addr:p.slice(1).join(', ')}}
+function parse(t){const p=t.replace(/(\+?(88|৮৮))?[0০][1১][0-9০-৯ -]{9,12}/g,' ').replace(/(ফোন|মোবাইল|নাম|ঠিকানা)\s*(নম্বর)?\s*[:ঃ-]/g,',').replace(/(ফোন|মোবাইল)( নম্বর)?\s*$/gm,'').split(/[,\n।]+/).map(x=>x.trim()).filter(Boolean);const k=p.findIndex((x,i)=>i>0&&(/^(মাল|পণ্য|প্রোডাক্ট|মোট|টাকা|দাম|মূল্য|অগ্রিম|পরিমাণ|সাইজ|রং|রঙ|কোড)( (নাম|টাকা|দাম))?\s*[:ঃ=-]/.test(x)||/^(মোট|দাম|মূল্য|অগ্রিম)(\s|$)/.test(x)||/[0-9০-৯]\s*(টাকা|৳|tk|পিস)/i.test(x)));return{name:p[0]||'',addr:p.slice(1,k<0?p.length:k).join(', ')}}
 const who=o=>o.name===undefined?parse(o.msg):o;
 function save(){try{if(!canSave)throw 0;localStorage.setItem('khata',JSON.stringify(data))}catch(e){$('alert').textContent='এই ব্রাউজারে সেভ হচ্ছে না। পেজ বন্ধ করলে তথ্য মুছে যাবে।'}}
 function check(){const p=findPhone($('phone').value),n=data.orders.filter(o=>o.phone===p&&o.s===4).length;$('alert').textContent=p&&n?'সাবধান: এই নম্বরে আগে '+bn(n)+'টি রিটার্ন আছে। অগ্রিম নিন।':p&&data.orders.some(o=>o!==edit&&!o.del&&o.phone===p&&o.s<3)?'খেয়াল করুন: এই নম্বরে একটি অর্ডার চলছে।':''}
 function hit(o){const s=en($('q').value.trim()).toLowerCase(),f=$('fs').value,w=who(o);return(!s||en([o.phone,w.name,w.addr,o.msg,o.item||''].join(' ')).toLowerCase().includes(s))&&(f===''||o.s===+f)}
-const label=(k,o)=>k===4?`রিটার্ন (${tk(Math.max(0,data.fee-(o.adv||0)))} ক্ষতি)`:k===5?'বাতিল (কোনো ক্ষতি নাই)':S[k];
+const label=(k,o)=>k===4?(back(o)?`রিটার্ন (ফেরত ${tk(back(o))})`:`রিটার্ন (${tk(Math.max(0,cost(o)-(o.adv||0)))} ক্ষতি)`):k===5?'বাতিল (কোনো ক্ষতি নেই)':S[k];
 const sure=(key,q)=>ask===key?`<p class="warn">${q}</p><div class="row"><button type="button" data-yes="${key}">হ্যাঁ</button><button type="button" data-no="1">না</button></div>`:'';
 function shop(){const left=3-data.shopN;$('ttl').textContent=(data.shop?data.shop+' - ':'')+'পার্সেল খাতা';$('shop').value=data.shop;$('shop').disabled=$('shopb').disabled=left<1;$('shopm').textContent=left<1?'কোম্পানির নাম আর পরিবর্তন করা যাবে না।':'নাম দেওয়া বা বদলানো যাবে আর '+bn(left)+' বার।'}
 function items(){
 const cur=$('item').value;
-$('item').innerHTML='<option value="">'+(data.items.length?'তালিকা থেকে বেছে নিন':'তালিকা খালি')+'</option>'+data.items.map(x=>`<option value="${esc(x.n)}">${esc(x.n)} - ${tk(x.r)}</option>`).join('');
+$('item').innerHTML='<option value="">'+(data.items.length?'তালিকা থেকে বেছে নিন':'আগে মালের তালিকায় মাল যোগ করুন')+'</option>'+data.items.map(x=>`<option value="${esc(x.n)}">${esc(x.n)} - ${tk(x.r)}</option>`).join('');
 $('item').value=cur;
 $('items').innerHTML=data.items.map((x,i)=>`<p><b>${esc(x.n)}</b> - ${tk(x.r)}</p><div class="row"><button type="button" data-ie="${i}">সংশোধন</button><button type="button" data-ask="i${i}">মুছুন</button></div>${sure('i'+i,'আপনি কি সত্যিই মুছতে চান?')}`).join('')}
 function draw(){
 const c=i=>data.orders.filter(o=>!o.del&&o.s===i).length;
-const loss=Math.max(0,data.orders.reduce((t,o)=>!o.del&&o.s===4?t+data.fee-(o.adv||0):t,0));
-$('rm').textContent=data.orders.length&&!(Date.now()-data.bk<2*864e5)?'ব্যাকআপ নিন: “ব্যাকআপ” বোতামে যান।':'';
-$('stats').innerHTML=`<div><b>${bn(c(3))}</b>ডেলিভার্ড</div><div><b>${bn(c(4))}</b>রিটার্ন</div><div class="warn"><b>${bn(loss)}</b>টাকা ক্ষতি</div>`;
+const rt=data.orders.filter(o=>!o.del&&o.s===4),loss=rt.reduce((t,o)=>t+Math.max(0,cost(o)-(o.adv||0)),0),ref=rt.reduce((t,o)=>t+back(o),0);
+$('cnt').textContent=`(মোট ${bn(data.orders.filter(o=>!o.del).length)}টা, নতুন ${bn(c(0))}টা)`;
+$('shopc').innerHTML=sure('shop',`আপনি নিশ্চিত? আর ${bn(2-data.shopN)} বার বাকি থাকবে।`);
+$('rm').textContent=data.orders.length&&!(Date.now()-data.bk<2*864e5)?'ব্যাকআপ নিন: “ব্যাকআপ” বাটনে যান।':'';
+$('stats').innerHTML=`<div><b>${bn(c(3))}</b>ডেলিভার্ড</div><div><b>${bn(c(4))}</b>রিটার্ন</div><div class="warn"><b>${bn(loss)}</b>টাকা ক্ষতি</div>${ref?`<p class="warn" style="grid-column:1/-1">ফেরত দিতে হবে: ${tk(ref)}</p>`:''}`;
 const live=data.orders.map((o,i)=>[o,i]).filter(([o])=>!o.del);
-$('list').innerHTML=live.filter(([o])=>hit(o)).map(([o,i])=>{const w=who(o);return`<div class="box">${o.at?`<p>${new Date(o.at).toLocaleDateString('bn-BD')}</p>`:''}<div><b>নাম:</b> ${esc(w.name)}</div><div><b>ঠিকানা:</b> ${esc(w.addr)}</div><div><b>ফোন:</b> ${o.phone}</div>${o.item?`<div><b>মাল:</b> ${esc(o.item)}</div>`:''}<div><b>${tk(o.amt)}</b>${o.adv?` (অগ্রিম ${tk(o.adv)})`:''}</div><div class="warn">বাকি: ${tk(o.amt-(o.adv||0))}</div><select data-i="${i}" aria-label="অবস্থা">${S.map((t,k)=>`<option value="${k}"${k===o.s?' selected':''}>${label(k,o)}</option>`).join('')}</select><div class="row"><a class="b" href="tel:${o.phone}">কল</a><a class="b" target="_blank" rel="noopener" href="https://wa.me/88${o.phone}?text=${encodeURIComponent('আসসালামু আলাইকুম। '+(data.shop?data.shop+' থেকে বলছি। ':'')+'আপনার '+tk(o.amt)+'র অর্ডারটি কি কনফার্ম করবেন?')}">হোয়াটসঅ্যাপে কনফার্ম</a><button type="button" data-e="${i}">সংশোধন</button>${o.s===0||o.s===5?`<button type="button" data-ask="o${i}">মুছুন</button>`:''}</div>${sure('o'+i,'আপনি কি সত্যিই মুছতে চান?')}</div>`}).join('')||`<div class="box">${live.length?'মিল পাওয়া যায়নি।':'এখনো কোনো অর্ডার নেই।'}</div>`;
+$('list').innerHTML=live.filter(([o])=>hit(o)).map(([o,i])=>{const w=who(o);return`<div class="box"><div class="name">${esc(w.name)||'নাম নেই'}</div><div class="sm">📞 ${o.phone}${o.at?' · '+new Date(o.at).toLocaleDateString('bn-BD'):''}</div>${w.addr?`<div class="sm">${esc(w.addr)}</div>`:''}<div class="money">${o.item?esc(o.item)+' · ':''}<b>${o.amt?tk(o.amt):'টাকা বসানো হয়নি'}</b>${o.adv?' · অগ্রিম '+tk(o.adv):''}${o.amt&&o.s<4?` · <span class="warn">বাকি: ${tk(o.amt-(o.adv||0))}</span>`:''}${o.s===4&&back(o)?`<div class="warn">কাস্টমারকে ফেরত দিতে হবে: ${tk(back(o))}</div>`:''}</div><select data-i="${i}" aria-label="অবস্থা">${S.map((t,k)=>`<option value="${k}"${k===o.s?' selected':''}>${label(k,o)}</option>`).join('')}</select><div class="row"><a class="b" href="tel:${o.phone}">কল</a><a class="b" target="_blank" rel="noopener" href="https://wa.me/88${o.phone}?text=${encodeURIComponent('আসসালামু আলাইকুম। '+(data.shop?data.shop+' থেকে বলছি। ':'')+'আপনার '+tk(o.amt)+'র অর্ডারটি কি কনফার্ম করবেন?')}">হোয়াটসঅ্যাপে কনফার্ম</a><button type="button" data-e="${i}">সংশোধন</button>${o.s===0||o.s===5?`<button type="button" data-ask="o${i}">মুছুন</button>`:''}</div>${sure('o'+i,'আপনি কি সত্যিই মুছতে চান?')}</div>`}).join('')||`<div class="box">${live.length?'মিল পাওয়া যায়নি।':'এখনো কোনো অর্ডার নেই।'}</div>`;
 const gone=data.orders.map((o,i)=>o.del?`<div class="row">${o.phone} · ${tk(o.amt)} <button type="button" data-r="${i}">ফিরিয়ে আনুন</button></div>`:'').join('');
 $('gone').innerHTML=!gone?'':'<details class="box"><summary>মুছে ফেলা অর্ডার</summary>'+gone+'</details>'}
 const all=()=>{shop();items();draw()};
-$('msg').oninput=()=>{const t=$('msg').value,w=parse(t),p=findPhone(t);$('nm').value=w.name;$('ad').value=w.addr;if(p){$('phone').value=p;check()}};
+const fold=x=>{$('msg').hidden=$('msgl').hidden=x;$('got').hidden=!x};
+const due=()=>{const a=num('amt'),v=num('adv');$('due').textContent=a>0?'বাকি: '+tk(a-v):''};
+const setDc=(v,k)=>{dc=v;$('din').setAttribute('aria-pressed',k==='din');$('dout').setAttribute('aria-pressed',k==='dout')};
+for(const k of ['din','dout'])$(k).onclick=()=>{const on=$(k).getAttribute('aria-pressed')!=='true',v=on?(k==='din'?data.cin:data.cout):0;if($('amt').value)$('amt').value=Math.max(0,num('amt')-dc+v);setDc(v,on?k:'');due()};
+$('amt').oninput=$('adv').oninput=due;
+$('got').onclick=()=>{$('msg').value='';plen=0;fold(false);$('msg').focus()};
+$('msg').oninput=()=>{const t=$('msg').value,w=parse(t),p=findPhone(t),big=t.length-plen>10;plen=t.length;$('nm').value=w.name;$('ad').value=w.addr;if(p){$('phone').value=p;check();if(big)fold(true)}};
 $('phone').oninput=check;
-$('item').onchange=()=>{const x=data.items.find(x=>x.n===$('item').value);if(x)$('amt').value=x.r};
-function reset(){$('f').reset();edit=null;$('sb').textContent='অর্ডার যোগ করুন';$('alert').textContent=''}
+$('item').onchange=()=>{const x=data.items.find(x=>x.n===$('item').value);if(x)$('amt').value=x.r+dc;due()};
+function reset(){$('f').reset();edit=null;plen=0;fold(false);setDc(0,'');$('due').textContent='';$('sb').textContent='অর্ডার যোগ করুন';$('alert').textContent=''}
 $('f').onsubmit=e=>{e.preventDefault();const p=findPhone($('phone').value),a=num('amt'),v=num('adv');
 if(!p||!(a>0)){$('alert').textContent='১১ সংখ্যার সঠিক ফোন নম্বর আর টাকার পরিমাণ দিন।';return}
 if(!(v>=0&&v<=a)){$('alert').textContent='অগ্রিম টাকা মোট টাকার চেয়ে বেশি হতে পারবে না।';return}
-const n={phone:p,amt:a,adv:v,msg:$('msg').value,name:$('nm').value.trim(),addr:$('ad').value.trim(),item:$('item').value||(edit&&edit.item)||''};
+const n={phone:p,amt:a,adv:v,msg:$('msg').value,name:$('nm').value.trim(),addr:$('ad').value.trim(),item:$('item').value||(edit&&edit.item)||'',dc};
 const was=edit;if(was)Object.assign(was,n);else data.orders.unshift({...n,s:0,at:Date.now()});
 reset();save();draw();$('done').textContent=was?'':'✅ অর্ডার যোগ হয়েছে।';if(was)location.hash='orders'};
-$('shopb').onclick=()=>{const v=$('shop').value.trim();if(!v||v===data.shop||data.shopN>2)return;data.shop=v;data.shopN++;save();shop()};
+$('shopb').onclick=()=>{const v=$('shop').value.trim();if(!v||v===data.shop||data.shopN>2)return;ask='shop';draw()};
 $('newi').onclick=()=>{ei=null;$('in').value=$('ir').value=$('im').textContent='';$('iform').hidden=false;$('in').focus()};
 $('isave').onclick=()=>{const n=$('in').value.trim(),r=num('ir');if(!n||!(r>0)||data.items.some(x=>x!==ei&&x.n===n)){$('im').textContent='আলাদা নাম আর সঠিক রেট দিন।';return}if(ei)Object.assign(ei,{n,r});else data.items.push({n,r});ei=null;$('iform').hidden=true;save();items()};
 document.querySelector('main').addEventListener('click',e=>{const d=e.target.dataset;
 if(d.ask!==undefined)ask=d.ask;
 else if(d.no)ask='';
+else if(d.yes==='shop'){const v=$('shop').value.trim();if(v&&data.shopN<3){data.shop=v;data.shopN++;save()}ask='';shop()}
 else if(d.yes){const i=+d.yes.slice(1);if(d.yes[0]==='o'){if(edit===data.orders[i])reset();data.orders[i].del=1}else{data.items.splice(i,1);ei=null;$('iform').hidden=true}ask='';save()}
 else if(d.go){location.hash=d.go;return}
 else if(d.r!==undefined){delete data.orders[d.r].del;save()}
 else if(d.ie!==undefined){ei=data.items[d.ie];$('in').value=ei.n;$('ir').value=ei.r;$('im').textContent='';$('iform').hidden=false;$('in').focus();return}
-else if(d.e!==undefined){const o=data.orders[d.e],w=who(o);edit=o;$('msg').value=o.msg;$('nm').value=w.name;$('ad').value=w.addr;$('phone').value=o.phone;$('amt').value=o.amt;$('adv').value=o.adv||'';$('item').value=o.item||'';$('sb').textContent='পরিবর্তন সেভ করুন';$('done').textContent='';location.hash='add';return}
+else if(d.e!==undefined){const o=data.orders[d.e],w=who(o);edit=o;$('msg').value=o.msg;$('nm').value=w.name;$('ad').value=w.addr;$('phone').value=o.phone;$('amt').value=o.amt;$('adv').value=o.adv||'';$('item').value=o.item||'';$('sb').textContent='পরিবর্তন সেভ করুন';fold(false);setDc(o.dc||0,o.dc?(o.dc===data.cout?'dout':'din'):'');due();$('done').textContent='';location.hash='add';return}
 else return;
 items();draw()});
 $('list').onchange=e=>{if(e.target.dataset.i===undefined)return;data.orders[e.target.dataset.i].s=+e.target.value;ask='';save();draw()};
@@ -138,8 +156,15 @@ if(!v.orders.every(o=>/^01\d{9}$/.test(o.phone)&&typeof o.amt==='number'&&typeof
 if(!b.dataset.ok){b.dataset.ok=1;b.textContent='এখনকার তথ্য বদলে যাবে। আবার চাপুন';return}
 const used=data.shopN,name=data.shop;data={...v,items,shop:used>2?name:v.shop||name,shopN:Math.max(used,+v.shopN||0)};reset();save();$('fee').value=data.fee;all();$('bm').textContent='ফেরত আনা হয়েছে।'}catch(e){$('bm').textContent='ব্যাকআপ লেখাটি ঠিক নেই। পুরোটা পেস্ট করুন।'}delete b.dataset.ok;b.textContent='ব্যাকআপ থেকে ফেরত আনুন'};
 $('fee').value=data.fee;
+for(const k of ['cin','cout']){$(k).value=data[k];$(k).oninput=()=>{data[k]=num(k)||0;save()}}
+$('imb').onclick=()=>{const rows=$('im2').value.trim().split(/\r?\n/).map(r=>r.split('\t').map(x=>x.trim())),h=rows.shift()||[],ix=['নাম','ফোন','ঠিকানা','মাল'].map(n=>h.indexOf(n));
+if(ix[0]<0||ix[1]<0){$('imm').textContent='শিরোনাম সারিতে “নাম” আর “ফোন” পাওয়া যায়নি।';return}
+let n=0,skip=0;for(const r of rows){const g=i=>ix[i]<0?'':r[ix[i]]||'';let p=en(g(1)).replace(/\D/g,'').replace(/^88/,'');if(p.length===10)p='0'+p;const src=r.join('|');
+if(!/^01\d{9}$/.test(p)||data.orders.some(o=>o.src===src)){skip++;continue}
+const x=data.items.find(x=>x.n===g(3));data.orders.unshift({phone:p,amt:x?x.r:0,adv:0,msg:'',name:g(0),addr:g(2),item:g(3),s:0,at:Date.now(),src});n++}
+save();draw();$('imm').textContent=bn(n)+'টি অর্ডার এসেছে, '+bn(skip)+'টি বাদ (ভুল নম্বর বা আগেই আনা)।'};
 $('fee').oninput=()=>{data.fee=num('fee')||0;save();draw()};
-function route(){let h=location.hash.slice(1);if(!$('p-'+h))h='home';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+h);$('back').hidden=h==='home';if(h!=='add'){if(edit)reset();$('done').textContent=''}ask='';items();draw();window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);if(!$('p-'+h))h='home';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+h);$('back').hidden=h==='home';if(h!=='add'){if(edit)reset()}else if(!edit){reset();$('done').textContent=''}ask='';items();draw();window.scrollTo(0,0)}
 $('back').onclick=()=>{location.hash='home'};
 window.addEventListener('hashchange',route);
 if(!data.seen){data.seen=1;save();location.hash='help'}
